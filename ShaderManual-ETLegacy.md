@@ -16,6 +16,8 @@ Shaders are short text scripts that define the properties of a surface as it app
 For XreaL, Shader scripts are located in XreaL/base/materials.
 
 A XreaL shader file consists of a series of surface attribute and rendering instructions formatted within braces ("{" and "}"). Below you can see a simple example of syntax and format for a single process, including the XMAP keywords or "Surface Parameters", which follow the first bracket and a single bracketed "stage": 
+
+
 `textures/liquids/lava
 {
 
