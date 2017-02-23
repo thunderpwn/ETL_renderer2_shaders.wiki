@@ -18,7 +18,8 @@ For XreaL, Shader scripts are located in XreaL/base/materials.
 A XreaL shader file consists of a series of surface attribute and rendering instructions formatted within braces ("{" and "}"). Below you can see a simple example of syntax and format for a single process, including the XMAP keywords or "Surface Parameters", which follow the first bracket and a single bracketed "stage": 
 
 
-`textures/liquids/lava
+`
+textures/liquids/lava
 {
 
       deformVertexes wave sin 0 3 0 0.1
@@ -30,6 +31,10 @@ A XreaL shader file consists of a series of surface attribute and rendering inst
 }`
 
 ## 2.2. Shader Name & File Conventions
+
+The first line is the shader name. Shader names can be up to 63 characters long. The names are often a mirror of a pathname to a .tga file without the extension or basedir (/XreaL/base in our case), but they do not need to be. Shaders that are only going to be referenced by the game code, not modeling tools, often are just a single world, like "projectionShadow" or "viewBlood". Shaders that are used on characters or other polygon models need to mirror a .tga file, which allows the modelers to build with normal textures, then have the special effects show up when the model is loaded into the game. Shaders that are placed on surfaces in the map editor commonly mirror a .tga file, but the "qer_editorimage" shader parameter can force the editor to use an arbitrary image for display.
+
+Shader pathnames have a case sensitivity issue - on windows, they aren't case sensitive, but on unix they are. Try to always use lowercase for filenames, and always use forward slashes "/" for directory separators. 
 
 ## 2.3. Shader Types
 
