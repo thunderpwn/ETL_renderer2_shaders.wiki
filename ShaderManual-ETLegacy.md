@@ -1,10 +1,31 @@
 # UNDER CONSTRUCTION!
+NB! rewritten from Xreal wiki
 
 ## 1. Preface: Making Your Own Shaders/Materials 
 
+The Manual for the GtkRadiant editor program contains a section called Creating New Assets that has the necessary information for setting up the files to create your own custom ETLegacy shaders. It is recommended that you study the scripts in this document and in the individual shader scripts. Pay careful attention to syntax and punctuation. This is where you are most likely to make mistakes. 
+
 ## 2. Introduction
 
+The graphic engine for ETLegacy has taken a step forward by putting much more direct control over the surface qualities of textures into the hands of designers and artists. In writing this manual, we have tried to define the concepts and tools that are used to modify textures in a way that, it is hoped, will be graspable by users who already have basic knowledge of computer graphics but are not necessarily computer programmers. It is not a tutorial, nor was it intended to be one. 
+
 ## 2.1. What is a Shader?
+
+Shaders are short text scripts that define the properties of a surface as it appears and functions in a game world (or compatible editing tool). By convention, the documents that contain these scripts usually has the same name as the texture set which contains the textures being modified (e.g; base, hell, castle, etc,). Several specific script documents have also been created to handle special cases, like liquids, sky and special effects.
+
+For XreaL, Shader scripts are located in XreaL/base/materials.
+
+A XreaL shader file consists of a series of surface attribute and rendering instructions formatted within braces ("{" and "}"). Below you can see a simple example of syntax and format for a single process, including the XMAP keywords or "Surface Parameters", which follow the first bracket and a single bracketed "stage": 
+`textures/liquids/lava
+{
+
+      deformVertexes wave sin 0 3 0 0.1
+      tessSize 64
+      {
+         map textures/common/lava.tga
+      }
+
+}`
 
 ## 2.2. Shader Name & File Conventions
 
